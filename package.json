@@ -1,23 +1,35 @@
 {
   "name": "opencode-trace-v2",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "OpenCode 2.x plugin that records AI provider requests and responses, a v2 port of opencode-trace",
   "license": "MIT",
+  "main": "./index.js",
   "exports": {
     ".": "./index.js"
   },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/WilliamBy/opencode-trace-v2.git"
   },
+  "homepage": "https://github.com/WilliamBy/opencode-trace-v2#readme",
+  "bugs": {
+    "url": "https://github.com/WilliamBy/opencode-trace-v2/issues"
+  },
   "keywords": [
     "opencode",
+    "opencode-plugin",
     "plugin",
     "trace",
+    "tracing",
     "openai",
-    "anthropic"
+    "anthropic",
+    "llm"
   ],
   "dependencies": {
     "@opencode/plugin": "2.4.4",

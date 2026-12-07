@@ -22,7 +22,15 @@ Plugin must export a default definition with an id and an effect or setup functi
 
 ## 安装
 
-插件目录就是仓库本身，直接 clone 到 OpenCode 的全局插件目录：
+### 从 npm 装（推荐）
+
+```bash
+opencode plugin add opencode-trace-v2
+```
+
+OpenCode 会把包装进自己的插件缓存并写进全局配置，重启后生效。
+
+### 从源码装
 
 ```bash
 git clone https://github.com/WilliamBy/opencode-trace-v2.git ~/.config/opencode/plugins/opencode-trace
@@ -31,7 +39,7 @@ cd ~/.config/opencode/plugins/opencode-trace && npm install
 
 Windows 下路径是 `C:\Users\<你>\.config\opencode\plugins\opencode-trace`。
 
-OpenCode 会自动加载 `~/.config/opencode/plugins/` 下的插件包，不需要改 `opencode.json`。
+这种方式不用改 `opencode.json`，OpenCode 会自动加载 `~/.config/opencode/plugins/` 下的插件包。
 装完重启 OpenCode（或等配置热重载），`opencode plugin list` 里能看到 `opencode-trace local`。
 
 ## 使用
@@ -118,6 +126,15 @@ npx -y @opencode-trace/cli list          # 命令行列会话
 1. 跑一次真实对话，看 `~/.opencode-trace/<session>/` 下有没有新记录
 2. 用 `node --check index.js` 过一遍语法
 3. 看 `~/.local/share/opencode/log/opencode.log` 里有没有 `failed to load plugin`
+
+## 发布
+
+```bash
+npm login          # 或设置 granular automation token
+npm publish        # 包里只有 index.js、README.md、LICENSE、package.json
+```
+
+发布后 `opencode plugin add opencode-trace-v2` 就能装。
 
 ## 许可
 
